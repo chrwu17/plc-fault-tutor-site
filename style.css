@@ -165,7 +165,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   padding: clamp(2.75rem, 6vw, 4.5rem) 0;
 }
 .row-label { align-self: start; position: sticky; top: 5rem; }
-.row-label h2 { font-size: 1.65rem; }
+.row-label h2 { font-size: 1.9rem; }
 .row-state { margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.98rem; }
 .row-body { min-width: 0; }
 .row-body > :first-child { margin-top: 0; }

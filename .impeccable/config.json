@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-12-02T09:38:00.177Z",
         "reason": "Claude: condensed Big Shoulders caps headings and pull quotes are set at 0.9-1.1 by design; body text is 1.6"
+      },
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T09:45:08.884Z",
+        "reason": "Claude: the flagged 'background' is the nav links' 2px hover underline drawn with background-image at size 0, not a text ground"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T09:45:08.929Z",
+        "reason": "Claude: same hover-underline background-image; nav text sits on the light header at 6:1"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T09:45:08.969Z",
+        "reason": "Claude: .row has clamp(2.75rem, 6vw, 4.5rem) top padding below its hairline; verified in the 1440 and 390 captures"
       }
     ]
   }
