@@ -90,7 +90,36 @@
 
     <section id="process" class="wrap">
       <h2>How it got here</h2>
-      <div class="ask">[ASK ME] The design process story and which photos to use</div>
+      <p>Before building, I talked to my manager, a controls engineer and a maintenance technician. They confirmed the problem: downtime waits on the one person who can read the logic.</p>
+
+      <h3>From sketch to screen</h3>
+      <div class="shots">
+        <figure>
+          <img src="images/slide7-paper-sketch.png" width="982" height="1040" loading="lazy" decoding="async"
+               alt="Two hand-drawn wireframes. The top one is a Line overview: three boxes for Cell 1 Running, Cell 2 Faulted and Cell 3 Stopped, a loop of station squares with stations 5, 6 and 7 outlined in green, blue and red, a Faults list reading 'Station 7: Claude Analysis', and a Claude Chat panel on the right. The bottom one is a Station 7 page with a list of sequence steps, step 3 opened to show one interlock ticked and one crossed, columns of inputs and outputs marked with ticks and crosses, a 'See logic' button, and the Claude panel.">
+          <figcaption>The first paper sketch: a Line overview, and a station page with its sequence steps and interlocks. The basic layout survived to the final version.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/slide8-1-first-version.png" width="1440" height="820" loading="lazy" decoding="async"
+               alt="The first working version of the dashboard in a dark theme. Station tiles are solid green, with station 8 solid red as faulted and station 7 outlined in blue. A fault card below the map lists three numbered checks, and an Ask Claude panel on the right answers 'why is station 7 not releasing?'. Line, station and tag names are blurred.">
+          <figcaption>The first working version: a dark slate theme with every tile in full color. (Plant names blurred.)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/slide8-2-isa101-grey.png" width="1440" height="820" loading="lazy" decoding="async"
+               alt="The same dashboard restyled in a muted grey theme. Tiles are pale grey, and only the faulted station 8 has a red outline. Numbered priority icons, a red square 1, an orange triangle 2 and a yellow diamond 3, mark three active faults listed below the map. Line, station and tag names are blurred.">
+          <figcaption>A direction based on ISA-101, the industrial HMI standard: grey everywhere, with color only for abnormal states, plus fault priorities. (Plant names blurred.)</figcaption>
+        </figure>
+        <figure>
+          <img src="images/slide8-3-current-design.png" width="1440" height="900" loading="lazy" decoding="async"
+               alt="The current design in a light theme. Cards at the top read Cell 1 Faulted, Cell 2 Running and Cell 5 Stopped in words. On the map, station 8 is outlined in red with its fault age, and a legend names every tile style. The Ask Claude panel shows a conversation with cited sources. Line, station, tag and user names are blurred.">
+          <figcaption>The current design: a light theme that keeps the ISA-101 idea, where red and green only ever mean faulted and running, and every status is also written out. Priorities were dropped, so every fault ranks the same. (Plant names blurred.)</figcaption>
+        </figure>
+      </div>
+
+      <h3>Testing it at the line</h3>
+      <p>When the controls engineer used the first version during real troubleshooting, the Analysis was a dense block of text. It was hard to follow while standing at the line.</p>
+      <p>So I rebuilt it as a yes/no decision tree. It starts by comparing the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. The goal is to teach the right troubleshooting order, not just hand over an answer.</p>
+      <p>The same session led to smaller fixes: a clearer fault count, "Claude is analyzing…" instead of "unavailable", and an "Ask about this fault" button.</p>
     </section>
 
     <section id="built" class="wrap">
