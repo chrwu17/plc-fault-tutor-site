@@ -77,4 +77,9 @@ blockquote footer::before { content: "— "; }
   padding: 1rem; margin: 1rem 0; font-weight: 600; border-radius: 6px;
 }
 
-footer { padding-top: 3rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
+.about { display: flex; flex-wrap: wrap; gap: 1.25rem 1.5rem; align-items: center; }
+.about img { width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; }
+.about h3 { margin-top: 0; }
+.links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+body > footer { padding-top: 3rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.9rem; }
