@@ -28,14 +28,14 @@ Live demo: https://e190bo-finalproject-production.up.railway.app/ (login demo / 
 
 ## Capabilities and Constraints
 
-- Sections, in order: headline with name, pitch and live-app button; YouTube video (link still to come); the problem and who has it; how it works with screenshots; how it got here with design-process images; how it's built; about me.
+- Sections, in order: headline with name, pitch and live-app button; Loom demo video (embedded); the problem and who has it; how it works with screenshots; how it got here with design-process images; how it's built; about me.
 - Must work at phone width, use real headings and alt text, and load fast.
 - Facts come only from the user; anything missing is marked [ASK ME], never invented.
 - Design-process images keep one short caption each (user's choice).
 
 ## Brand Commitments
 
-Name: PLC Fault Tutor. No employer name, plant names, station names, tag names or coworker names on the page; plant screenshots are shown with those blurred.
+Name: PLC Fault Tutor. No employer name, plant names, station names or coworker names on the page; plant screenshots are shown with those blurred. The demo's tag names (Station 4 screenshot) are not sensitive (user confirmed).
 
 ## Evidence on Hand
 
@@ -43,7 +43,7 @@ Name: PLC Fault Tutor. No employer name, plant names, station names, tag names o
 - images/slide7-paper-sketch.png and images/slide8-1/2/3: the paper sketch and three dashboard versions (names blurred).
 - images/headshot.jpg: the author's photo.
 - One technician quote ("like working blind"), the author's point-of-view statement, and counts from two months of help requests (about 45, about half "station not advancing", one question asked 14+ times).
-- No YouTube video yet.
+- Demo video: Loom embed 1b85389993cd43e0bc35ca7185111ac7.
 
 ## Product Principles
 
