@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLC Fault Tutor</title>
+  <meta name="description" content="PLC Fault Tutor shows a manufacturing line as a floor map, notices when a station faults, and walks you through why its step is stuck.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">ENG 190BO final project</p>
+      <h1>PLC Fault Tutor</h1>
+      <p class="pitch">When a station on an automated line stops, PLC Fault Tutor walks plant-floor staff through why its step is stuck, one yes/no check at a time, and cites the PLC code behind every check.</p>
+      <p class="cta">
+        <a class="button" href="https://e190bo-finalproject-production.up.railway.app/">Try the live app</a>
+        <span class="login">Log in with username <code>demo</code>, password <code>demo</code></span>
+      </p>
+      <p class="note">The public demo runs a sanitized copy of a real line on scenario values, not live plant data.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="wrap">
+      <a href="#video">Video</a>
+      <a href="#problem">Problem</a>
+      <a href="#how">How it works</a>
+      <a href="#process">How it got here</a>
+      <a href="#built">How it's built</a>
+      <a href="#about">About me</a>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section id="video" class="wrap">
+      <h2>Watch the demo</h2>
+      <div class="ask">[ASK ME] YouTube video link</div>
+    </section>
+
+    <section id="problem" class="wrap">
+      <h2>The problem and who has it</h2>
+      <p>When a station on an automated manufacturing line stops, the cause is somewhere in its PLC logic: one condition out of dozens that hasn't come true. Plant-floor support staff, meaning maintenance technicians and newer controls engineers, keep the line running but often can't read that logic. So they call the engineer who wrote it, and the line waits.</p>
+      <div class="ask">[ASK ME] Point-of-view statement</div>
+      <div class="ask">[ASK ME] Quotes from interviews, and how to name the people quoted</div>
+    </section>
+
+    <section id="how" class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>See the line.</strong> The line appears as a floor map, or as a station list on a phone. Each station's status is spelled out in text, not only in color.</li>
+        <li><strong>Catch the fault.</strong> The app notices when a station faults and captures the Evidence, meaning the signal values at that moment.</li>
+        <li><strong>Open the station.</strong> Its sequence shows the current step, with each condition marked met or not met.</li>
+        <li><strong>Follow the checklist.</strong> The Analysis compares the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. Every check cites the PLC block and network it came from.</li>
+      </ol>
+      <p>The app only says what to check. It never changes the PLC.</p>
+      <div class="shots">
+        <div class="ask">[ASK ME] Screenshot: the Line map with a station faulted</div>
+        <div class="ask">[ASK ME] Screenshot: the station page with the faulted signal and its Evidence</div>
+      </div>
+    </section>
+
+    <section id="process" class="wrap">
+      <h2>How it got here</h2>
+      <div class="ask">[ASK ME] The design process story and which photos to use</div>
+    </section>
+
+    <section id="built" class="wrap">
+      <h2>How it's built</h2>
+      <div class="ask">[ASK ME] How it's built</div>
+    </section>
+
+    <section id="about" class="wrap">
+      <h2>About me</h2>
+      <div class="ask">[ASK ME] About me</div>
+    </section>
+
+  </main>
+
+  <footer class="wrap">
+    <p>PLC Fault Tutor, ENG 190BO.</p>
+  </footer>
+</body>
+</html>
