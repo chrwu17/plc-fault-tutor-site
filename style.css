@@ -14,21 +14,22 @@
 /* A quiet case-study page: soft ground, serif headings, sans body,
    hairline rules, one muted accent. */
 :root {
-  --ground: #f6f7f6;
+  /* Zoox palette, from the dashboard's tokens: white ground, green-grey neutrals, mint accent. */
+  --ground: #ffffff;
   --paper: #ffffff;
-  --ink: #1d2124;
-  --ink-2: #5a6166;
-  --rule: #d9dddb;
-  --accent: #1f5c8f;
-  --accent-hi: #174a74;
-  --green: #2f7a4b;
-  --radius: 10px;
+  --ink: #233435;
+  --ink-2: #617270;
+  --rule: #dde7e4;
+  --mint: #64d5b3;
+  --mint-hi: #4fc7a3;
+  --accent: #1c7560;
+  --accent-hi: #135a49;
+  --radius: 12px;
   --gap: clamp(1.5rem, 3.5vw, 3rem);
   --edge: clamp(1.25rem, 5vw, 3.5rem);
   --serif: "Source Serif 4", Georgia, serif;
   --sans: "Source Sans 3", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --shadow: 0 1px 2px rgb(29 33 36 / 0.06), 0 8px 24px rgb(29 33 36 / 0.07);
 
   color-scheme: light;
   font-family: var(--sans);
@@ -37,19 +38,19 @@
   color: var(--ink);
   background: var(--ground);
   accent-color: var(--accent);
-  scrollbar-color: #b9bfbc var(--ground);
+  scrollbar-color: #c9dcd6 var(--ground);
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 4.5rem; }
 body { margin: 0; caret-color: var(--accent); }
 img { max-width: 100%; height: auto; display: block; }
-::selection { background: #cfe0ee; color: var(--ink); }
+::selection { background: #c9eee2; color: var(--ink); }
 
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color 160ms var(--ease); }
 a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.88em; background: #eaeeec; padding: 0.1em 0.35em; border-radius: 4px; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; color: var(--ink); }
 strong { font-weight: 600; }
 
 h1, h2, h3 {
@@ -70,7 +71,7 @@ h3 { font-size: 1.4rem; margin: 2.75rem 0 0.9rem; }
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(246 247 246 / 0.88);
+  background: rgb(255 255 255 / 0.9);
   backdrop-filter: saturate(140%) blur(10px);
   border-bottom: 1px solid var(--rule);
 }
@@ -127,8 +128,8 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   justify-content: center;
   min-height: 3rem;
   padding: 0.7rem 1.4rem;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--mint);
+  color: #0d1212;
   font-weight: 600;
   font-size: 1.05rem;
   text-decoration: none;
@@ -136,7 +137,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   transition: transform 160ms var(--ease), background-color 160ms var(--ease), box-shadow 160ms var(--ease);
 }
 .button::after { content: "→"; margin-left: 0.55rem; transition: transform 200ms var(--ease); }
-.button:hover { background: #33393d; color: var(--paper); transform: translateY(-1px); box-shadow: 0 6px 16px rgb(29 33 36 / 0.16); }
+.button:hover { background: var(--mint-hi); color: #0d1212; transform: translateY(-1px); }
 .button:hover::after { transform: translateX(3px); }
 .button:active { transform: translateY(1px); box-shadow: none; }
 .login { margin: 0 0 0.35rem; color: var(--ink-2); }
@@ -147,10 +148,11 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 .cell img {
   border-radius: var(--radius);
   background: var(--paper);
-  box-shadow: var(--shadow);
-  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease);
+  outline: 1px solid var(--rule);
+  outline-offset: -1px;
+  transition: transform 300ms var(--ease);
 }
-.cell:hover img { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(29 33 36 / 0.06), 0 14px 32px rgb(29 33 36 / 0.1); }
+.cell:hover img { transform: translateY(-2px); }
 .cell figcaption { margin-top: 0.85rem; font-size: 0.98rem; line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
 .cell figcaption strong { color: var(--ink); }
 .hero-shot img { animation: rise 700ms var(--ease) 120ms both; }
@@ -204,54 +206,33 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 /* Numbered steps: quiet serif numerals. */
 .steps, .flow { list-style: none; padding: 0; margin: 0; counter-reset: step; }
 .steps { max-width: 66ch; }
-.steps li { counter-increment: step; position: relative; padding-left: 2.6rem; margin-bottom: 1.1rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 2rem; margin-bottom: 1.1rem; }
 .steps li::before {
   content: counter(step);
   position: absolute;
+  top: 0;
   left: 0;
-  top: 0.05em;
-  width: 1.75rem;
-  height: 1.75rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #e4e9e7;
-  color: var(--ink);
+  color: var(--accent);
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 1rem;
-  line-height: 1;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 .rule-note { margin: 0.5rem 0 2.25rem; color: var(--ink); font-weight: 600; }
 
 /* How it's built: five steps along one thin line. */
 .flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.75rem; position: relative; }
-.flow li { counter-increment: step; position: relative; padding-top: 2.75rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+.flow li { counter-increment: step; position: relative; padding-top: 2rem; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
 .flow li::before {
   content: counter(step);
   position: absolute;
   top: 0;
   left: 0;
-  width: 1.75rem;
-  height: 1.75rem;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
+  color: var(--accent);
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 0.95rem;
-  line-height: 1;
-}
-.flow li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 0.875rem;
-  left: 2.25rem;
-  right: -1.25rem;
-  height: 1px;
-  background: var(--rule);
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 .flow strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
 
@@ -263,19 +244,13 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 .versions li:nth-child(3) .cell img { background: #d6d9db; }
 
 .about { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: center; }
-.headshot { width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow); }
+.headshot { width: 9rem; height: 9rem; border-radius: 50%; object-fit: cover; }
 .about h3 { margin: 0 0 0.35rem; font-size: 1.75rem; }
 .about p { margin: 0 0 0.6rem; }
 .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .links a { display: inline-block; padding: 0.6rem 0; font-weight: 600; }
 
-.ask {
-  border: 1.5px dashed #b9bfbc;
-  border-radius: var(--radius);
-  color: var(--ink-2);
-  padding: 1.1rem 1.25rem;
-  font-weight: 600;
-}
+.ask { color: var(--ink-2); font-weight: 600; }
 
 .closing { border-top: 1px solid var(--rule); padding: clamp(3rem, 7vw, 5rem) 0; text-align: center; }
 .closing h2 { font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 1.25rem; }
@@ -297,7 +272,6 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 
 @media (max-width: 75rem) {
   .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2.25rem; }
-  .flow li:nth-child(3)::after { display: none; }
 }
 
 @media (max-width: 52rem) {
@@ -306,9 +280,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   .row-label { position: static; }
   .versions { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr; gap: 1.5rem; }
-  .flow li { padding: 0 0 0 2.75rem; }
-  .flow li:not(:last-child)::after { display: block; top: 2.25rem; bottom: -1.25rem; left: 0.875rem; right: auto; width: 1px; height: auto; }
-  .flow li:nth-child(3)::after { display: block; }
+  .flow li { padding: 0 0 0 2.25rem; }
   .strip-in { flex-direction: column; align-items: stretch; gap: 0; padding-top: 0.5rem; }
   .strip nav { margin-left: -0.6rem; }
 }
