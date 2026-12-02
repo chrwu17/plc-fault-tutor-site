@@ -124,7 +124,14 @@
 
     <section id="built" class="wrap">
       <h2>How it's built</h2>
-      <div class="ask">[ASK ME] How it's built</div>
+      <ol class="steps">
+        <li><strong>Extractor</strong> (C#, Siemens TIA Openness) exports a copy of the TIA Portal project to a JSON snapshot. It never goes online.</li>
+        <li><strong>Build step</strong> (Python) turns the snapshot into a knowledge graph of blocks, steps and signals, plus static-analysis findings and a tag map.</li>
+        <li><strong>Backend</strong> (FastAPI) reads signals read-only over OPC UA, detects faults, freezes the Evidence and queues an Analysis.</li>
+        <li><strong>Analysis</strong> uses Claude (Agent SDK) with MCP tools over the graph. Any citation that isn't in the graph is dropped, and if none are left it says "can't determine".</li>
+        <li><strong>Dashboard</strong> is plain HTML, CSS and JS with no framework, hosted on Railway for the public demo.</li>
+      </ol>
+      <p>Built with Claude Code, one slice per PR, with CI tests on every PR.</p>
     </section>
 
     <section id="about" class="wrap">
