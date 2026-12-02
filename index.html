@@ -49,7 +49,20 @@
         <p>Maintenance has no access to the PLC programs, so troubleshooting is like working blind.</p>
         <footer>A maintenance technician</footer>
       </blockquote>
-      <div class="ask">[ASK ME] What the help-request log showed (which of the four numbers to use)</div>
+      <h3>What two months of help requests showed</h3>
+      <p>I reviewed two months of help requests from one newer engineer on the line.</p>
+      <ul>
+        <li>About 45 requests, and about half were "the station isn't advancing."</li>
+        <li>I asked some version of the same question more than 14 times:</li>
+      </ul>
+      <blockquote>
+        <p>What step is it on, and what is it waiting for?</p>
+        <footer>Me, over and over</footer>
+      </blockquote>
+      <ul>
+        <li>The same few root causes kept coming back: a manual override left on, a reject code that skips a step, a signal owned by another system.</li>
+        <li>The loop I run every time, <strong>Locate → Read → Trace → Own → Fix → Report</strong>, is what the app's yes/no checklist walks you through.</li>
+      </ul>
     </section>
 
     <section id="how" class="wrap">
