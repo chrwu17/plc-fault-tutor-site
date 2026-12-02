@@ -75,8 +75,16 @@
       </ol>
       <p>The app only says what to check. It never changes the PLC.</p>
       <div class="shots">
-        <div class="ask">[ASK ME] Screenshot: the Line map with a station faulted</div>
-        <div class="ask">[ASK ME] Screenshot: the station page with the faulted signal and its Evidence</div>
+        <figure>
+          <img src="images/line-map.png" width="1280" height="800" loading="lazy" decoding="async"
+               alt="The Demo Line map. A scenario picker is set to 'Station 4 pallet lift not raised'. Cell 1 is marked Faulted while Cells 2 and 5 are Running, and on the floor map Station 4 is outlined in red and labelled 'In progress, 7 s' while the other stations read Ready. A legend explains each tile style in words.">
+          <figcaption>The Line map with Station 4 faulted. Each tile's status is written out, not only colored.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/station-4.png" width="1280" height="800" loading="lazy" decoding="async"
+               alt="The Station 4 page for the fault 'STN 4 pallet lift raised'. Step 1, Faulted signal, shows the sensor input with Expect ON, Was at fault OFF, Now (scenario) OFF, and the note 'Still wrong now.' Beside it, an Evidence table lists signals with their values at fault time and now.">
+          <figcaption>Station 4: the faulted signal compared to what it should be, next to the Evidence captured at the moment of the fault.</figcaption>
+        </figure>
       </div>
     </section>
 
