@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PLC Fault Tutor</title>
   <meta name="description" content="PLC Fault Tutor walks plant-floor staff through why a stopped station's step is stuck, one yes/no check at a time, citing the PLC code behind every check. ENG 190BO final project.">
-  <meta name="theme-color" content="#16181a">
+  <meta name="theme-color" content="#f6f7f6">
   <meta property="og:title" content="PLC Fault Tutor">
   <meta property="og:description" content="One yes/no check at a time, with the PLC code behind every check. ENG 190BO final project.">
   <meta property="og:image" content="https://chrwu17.github.io/plc-fault-tutor-site/images/line-map.png">
-  <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -39,13 +39,12 @@
         <h1 id="title">PLC Fault Tutor</h1>
         <p class="pitch">When a station on an automated line stops, PLC Fault Tutor walks plant-floor staff through why its step is stuck, one yes/no check at a time, and cites the PLC code behind every check.</p>
         <p class="cta">
-          <a class="button" href="https://e190bo-finalproject-production.up.railway.app/"><span class="magnet magnet-red" aria-hidden="true"></span>Try the live app</a>
+          <a class="button" href="https://e190bo-finalproject-production.up.railway.app/">Try the live app</a>
         </p>
         <p class="login">Log in with username <code>demo</code>, password <code>demo</code>.</p>
         <p class="note">The public demo runs a sanitized copy of a real line on scenario values, not live plant data.</p>
       </div>
       <figure class="cell hero-shot">
-        <span class="magnet magnet-red pin" aria-hidden="true"></span>
         <img src="images/line-map.png" width="1280" height="800" fetchpriority="high"
              alt="The PLC Fault Tutor Line map. A scenario picker is set to 'Station 4 pallet lift not raised'. Cell 1 reads Faulted while Cells 2 and 5 read Running, and on the floor map Station 4 is outlined in red while the other stations read Ready.">
       </figure>
@@ -53,7 +52,6 @@
 
     <section id="video" class="row" aria-labelledby="h-video">
       <div class="row-label">
-        <span class="magnet magnet-open" aria-hidden="true"></span>
         <h2 id="h-video">Watch the demo</h2>
         <p class="row-state">Coming soon</p>
       </div>
@@ -64,7 +62,6 @@
 
     <section id="problem" class="row" aria-labelledby="h-problem">
       <div class="row-label">
-        <span class="magnet magnet-green" aria-hidden="true"></span>
         <h2 id="h-problem">The problem and who has it</h2>
       </div>
       <div class="row-body prose">
@@ -94,7 +91,6 @@
 
     <section id="how" class="row" aria-labelledby="h-how">
       <div class="row-label">
-        <span class="magnet magnet-green" aria-hidden="true"></span>
         <h2 id="h-how">How it works</h2>
       </div>
       <div class="row-body">
@@ -115,7 +111,6 @@
 
     <section id="process" class="row" aria-labelledby="h-process">
       <div class="row-label">
-        <span class="magnet magnet-green" aria-hidden="true"></span>
         <h2 id="h-process">How it got here</h2>
       </div>
       <div class="row-body">
@@ -146,7 +141,6 @@
           </li>
           <li>
             <figure class="cell current">
-              <span class="magnet magnet-green pin" aria-hidden="true"></span>
               <img src="images/slide8-3-current-design.png" width="1440" height="900" loading="lazy" decoding="async"
                    alt="The current design in a light theme. Cards at the top read Cell 1 Faulted, Cell 2 Running and Cell 5 Stopped in words. On the map, station 8 is outlined in red with its fault age, and a legend names every tile style. The Ask Claude panel shows a conversation with cited sources. Line, station, tag and user names are blurred.">
               <figcaption><strong>Current design.</strong> A light theme that keeps the ISA-101 idea: red and green only ever mean faulted and running, and every status is also written out. Priorities were dropped, so every fault ranks the same. Plant names blurred.</figcaption>
@@ -165,7 +159,6 @@
 
     <section id="built" class="row" aria-labelledby="h-built">
       <div class="row-label">
-        <span class="magnet magnet-green" aria-hidden="true"></span>
         <h2 id="h-built">How it's built</h2>
       </div>
       <div class="row-body">
@@ -182,7 +175,6 @@
 
     <section id="about" class="row" aria-labelledby="h-about">
       <div class="row-label">
-        <span class="magnet magnet-green" aria-hidden="true"></span>
         <h2 id="h-about">About me</h2>
       </div>
       <div class="row-body about">
@@ -200,13 +192,17 @@
       </div>
     </section>
 
+    <section class="closing" aria-labelledby="h-close">
+    <h2 id="h-close">See it for yourself</h2>
+    <p><a class="button" href="https://e190bo-finalproject-production.up.railway.app/">Try the live app</a></p>
+    <p class="login">Log in with username <code>demo</code>, password <code>demo</code>.</p>
+    </section>
+
   </main>
 
-  <footer class="strip strip-foot">
-    <div class="strip-in">
-      <p>PLC Fault Tutor · ENG 190BO · Christian Wu</p>
-      <p>Type: Big Shoulders Display and Atkinson Hyperlegible Next, under the <a href="fonts/OFL-BigShouldersDisplay.txt">SIL Open Font License</a>.</p>
-    </div>
+  <footer class="foot">
+    <p>PLC Fault Tutor · ENG 190BO · Christian Wu</p>
+    <p>Set in Source Serif 4 and Source Sans 3, under the <a href="fonts/OFL-SourceSans3.txt">SIL Open Font License</a>.</p>
   </footer>
 </body>
 </html>
