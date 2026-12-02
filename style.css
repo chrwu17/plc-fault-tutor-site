@@ -1,17 +1,17 @@
 @font-face {
-  font-family: "Source Serif 4";
-  src: url("fonts/source-serif-4.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "Inter";
+  src: url("fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
   font-display: swap;
 }
 @font-face {
-  font-family: "Source Sans 3";
-  src: url("fonts/source-sans-3.woff2") format("woff2");
-  font-weight: 200 900;
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-latin.woff2") format("woff2");
+  font-weight: 400;
   font-display: swap;
 }
 
-/* A quiet case-study page: soft ground, serif headings, sans body,
+/* A quiet case-study page in the dashboard's type (Inter) and palette (Zoox),
    hairline rules, one muted accent. */
 :root {
   /* Zoox palette, from the dashboard's tokens: white ground, green-grey neutrals, mint accent. */
@@ -27,14 +27,16 @@
   --radius: 12px;
   --gap: clamp(1.5rem, 3.5vw, 3rem);
   --edge: clamp(1.25rem, 5vw, 3.5rem);
-  --serif: "Source Serif 4", Georgia, serif;
-  --sans: "Source Sans 3", system-ui, sans-serif;
+  --display: "Inter", system-ui, sans-serif;
+  --sans: "Inter", system-ui, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   color-scheme: light;
   font-family: var(--sans);
-  font-size: 1.125rem;
-  line-height: 1.65;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  letter-spacing: -0.006em;
+  font-feature-settings: "cv11", "ss03";
   color: var(--ink);
   background: var(--ground);
   accent-color: var(--accent);
@@ -50,14 +52,14 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color 160ms var(--ease); }
 a:hover { color: var(--accent-hi); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9em; color: var(--ink); }
+code { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: 0.9em; color: var(--ink); }
 strong { font-weight: 600; }
 
 h1, h2, h3 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   margin: 0;
 }
@@ -119,7 +121,7 @@ h3 { font-size: 1.4rem; margin: 2.75rem 0 0.9rem; }
   align-items: center;
   padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 7vw, 5rem);
 }
-h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.6rem, 5.2vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; }
 .pitch { font-size: clamp(1.15rem, 1.5vw, 1.3rem); line-height: 1.55; color: var(--ink); margin: 1.25rem 0 1.75rem; max-width: 36ch; }
 .cta { margin: 0 0 0.9rem; }
 .button {
@@ -175,7 +177,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 .prose p:first-child { margin-top: 0; }
 
 .pov {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-size: clamp(1.3rem, 2vw, 1.55rem);
   line-height: 1.45;
   font-weight: 500;
@@ -187,8 +189,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 .quote { margin: 2rem 0; }
 .quote p {
   margin: 0 0 0.45rem;
-  font-family: var(--serif);
-  font-style: italic;
+  font-family: var(--display);
   font-weight: 500;
   font-size: clamp(1.3rem, 2vw, 1.55rem);
   line-height: 1.4;
@@ -203,7 +204,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
 .ticks li { margin-bottom: 0.55rem; padding-left: 0.25rem; }
 .ticks li::marker { color: var(--ink-2); }
 
-/* Numbered steps: quiet serif numerals. */
+/* Numbered steps: quiet numerals. */
 .steps, .flow { list-style: none; padding: 0; margin: 0; counter-reset: step; }
 .steps { max-width: 66ch; }
 .steps li { counter-increment: step; position: relative; padding-left: 2rem; margin-bottom: 1.1rem; }
@@ -213,7 +214,7 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   top: 0;
   left: 0;
   color: var(--accent);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   font-size: 1.15rem;
   line-height: 1.5;
@@ -229,12 +230,12 @@ h1 { font-size: clamp(2.75rem, 5.5vw, 4.25rem); line-height: 1.04; letter-spacin
   top: 0;
   left: 0;
   color: var(--accent);
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 600;
   font-size: 1.15rem;
   line-height: 1.5;
 }
-.flow strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
+.flow strong { display: block; font-family: var(--display); font-weight: 600; font-size: 1.2rem; color: var(--ink); margin-bottom: 0.3rem; }
 
 /* From sketch to screen. */
 .versions { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 2.25rem; }

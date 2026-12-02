@@ -38,6 +38,24 @@
         ],
         "createdAt": "2026-12-02T09:45:08.969Z",
         "reason": "Claude: .row has clamp(2.75rem, 6vw, 4.5rem) top padding below its hairline; verified in the 1440 and 390 captures"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-02T09:52:49.674Z",
+        "reason": "user confirmed: asked to match the dashboard's font (Inter, self-hosted)"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T09:52:58.857Z",
+        "reason": "user confirmed: asked to match the dashboard's font (Inter, self-hosted)"
       }
     ]
   }
