@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T09:38:00.177Z",
+        "reason": "Claude: condensed Big Shoulders caps headings and pull quotes are set at 0.9-1.1 by design; body text is 1.6"
+      }
+    ]
+  }
+}

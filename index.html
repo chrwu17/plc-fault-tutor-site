@@ -4,83 +4,108 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PLC Fault Tutor</title>
-  <meta name="description" content="PLC Fault Tutor shows a manufacturing line as a floor map, notices when a station faults, and walks you through why its step is stuck.">
+  <meta name="description" content="PLC Fault Tutor walks plant-floor staff through why a stopped station's step is stuck, one yes/no check at a time, citing the PLC code behind every check. ENG 190BO final project.">
+  <meta name="theme-color" content="#16181a">
+  <meta property="og:title" content="PLC Fault Tutor">
+  <meta property="og:description" content="One yes/no check at a time, with the PLC code behind every check. ENG 190BO final project.">
+  <meta property="og:image" content="https://chrwu17.github.io/plc-fault-tutor-site/images/line-map.png">
+  <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-hyperlegible-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">ENG 190BO final project</p>
-      <h1>PLC Fault Tutor</h1>
-      <p class="pitch">When a station on an automated line stops, PLC Fault Tutor walks plant-floor staff through why its step is stuck, one yes/no check at a time, and cites the PLC code behind every check.</p>
-      <p class="cta">
-        <a class="button" href="https://e190bo-finalproject-production.up.railway.app/">Try the live app</a>
-        <span class="login">Log in with username <code>demo</code>, password <code>demo</code></span>
-      </p>
-      <p class="note">The public demo runs a sanitized copy of a real line on scenario values, not live plant data.</p>
+  <header class="strip">
+    <div class="strip-in">
+      <p class="strip-tag">ENG 190BO · Final project</p>
+      <nav aria-label="Sections">
+        <ul class="index">
+          <li><a href="#video">Video</a></li>
+          <li><a href="#problem">Problem</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#process">How it got here</a></li>
+          <li><a href="#built">How it's built</a></li>
+          <li><a href="#about">About me</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
 
-  <nav class="toc" aria-label="Sections">
-    <div class="wrap">
-      <a href="#video">Video</a>
-      <a href="#problem">Problem</a>
-      <a href="#how">How it works</a>
-      <a href="#process">How it got here</a>
-      <a href="#built">How it's built</a>
-      <a href="#about">About me</a>
-    </div>
-  </nav>
+  <main id="main" class="board">
 
-  <main id="main">
-
-    <section id="video" class="wrap">
-      <h2>Watch the demo</h2>
-      <div class="ask">[ASK ME] YouTube video link</div>
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <h1 id="title">PLC Fault Tutor</h1>
+        <p class="pitch">When a station on an automated line stops, PLC Fault Tutor walks plant-floor staff through why its step is stuck, one yes/no check at a time, and cites the PLC code behind every check.</p>
+        <p class="cta">
+          <a class="button" href="https://e190bo-finalproject-production.up.railway.app/"><span class="magnet magnet-red" aria-hidden="true"></span>Try the live app</a>
+        </p>
+        <p class="login">Log in with username <code>demo</code>, password <code>demo</code>.</p>
+        <p class="note">The public demo runs a sanitized copy of a real line on scenario values, not live plant data.</p>
+      </div>
+      <figure class="cell hero-shot">
+        <span class="magnet magnet-red pin" aria-hidden="true"></span>
+        <img src="images/line-map.png" width="1280" height="800" fetchpriority="high"
+             alt="The PLC Fault Tutor Line map. A scenario picker is set to 'Station 4 pallet lift not raised'. Cell 1 reads Faulted while Cells 2 and 5 read Running, and on the floor map Station 4 is outlined in red while the other stations read Ready.">
+      </figure>
     </section>
 
-    <section id="problem" class="wrap">
-      <h2>The problem and who has it</h2>
-      <p>When a station on an automated manufacturing line stops, the cause is somewhere in its PLC logic: one condition out of dozens that hasn't come true. Plant-floor support staff, meaning maintenance technicians and newer controls engineers, keep the line running but often can't read that logic. So they call the engineer who wrote it, and the line waits.</p>
-      <p class="pov">Plant-floor support staff who don’t have as much PLC experience need to find the one condition holding a stuck step, because the hard part isn't noticing the station stopped, it's tracing that condition through logic they can't read quickly.</p>
-      <blockquote>
-        <p>Maintenance has no access to the PLC programs, so troubleshooting is like working blind.</p>
-        <footer>A maintenance technician</footer>
-      </blockquote>
-      <h3>What two months of help requests showed</h3>
-      <p>I reviewed two months of help requests from one newer engineer on the line.</p>
-      <ul>
-        <li>About 45 requests, and about half were "the station isn't advancing."</li>
-        <li>I asked some version of the same question more than 14 times:</li>
-      </ul>
-      <blockquote>
-        <p>What step is it on, and what is it waiting for?</p>
-        <footer>Me, over and over</footer>
-      </blockquote>
-      <ul>
-        <li>The same few root causes kept coming back: a manual override left on, a reject code that skips a step, a signal owned by another system.</li>
-        <li>The loop I run every time, <strong>Locate → Read → Trace → Own → Fix → Report</strong>, is what the app's yes/no checklist walks you through.</li>
-      </ul>
+    <section id="video" class="row" aria-labelledby="h-video">
+      <div class="row-label">
+        <span class="magnet magnet-open" aria-hidden="true"></span>
+        <h2 id="h-video">Watch the demo</h2>
+        <p class="row-state">Coming soon</p>
+      </div>
+      <div class="row-body">
+        <div class="ask">[ASK ME] YouTube video link</div>
+      </div>
     </section>
 
-    <section id="how" class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><strong>See the line.</strong> The line appears as a floor map, or as a station list on a phone. Each station's status is spelled out in text, not only in color.</li>
-        <li><strong>Catch the fault.</strong> The app notices when a station faults and captures the Evidence, meaning the signal values at that moment.</li>
-        <li><strong>Open the station.</strong> Its sequence shows the current step, with each condition marked met or not met.</li>
-        <li><strong>Follow the checklist.</strong> The Analysis compares the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. Every check cites the PLC block and network it came from.</li>
-      </ol>
-      <p>The app only says what to check. It never changes the PLC.</p>
-      <div class="shots">
-        <figure>
-          <img src="images/line-map.png" width="1280" height="800" loading="lazy" decoding="async"
-               alt="The Demo Line map. A scenario picker is set to 'Station 4 pallet lift not raised'. Cell 1 is marked Faulted while Cells 2 and 5 are Running, and on the floor map Station 4 is outlined in red and labelled 'In progress, 7 s' while the other stations read Ready. A legend explains each tile style in words.">
-          <figcaption>The Line map with Station 4 faulted. Each tile's status is written out, not only colored.</figcaption>
-        </figure>
-        <figure>
+    <section id="problem" class="row" aria-labelledby="h-problem">
+      <div class="row-label">
+        <span class="magnet magnet-green" aria-hidden="true"></span>
+        <h2 id="h-problem">The problem and who has it</h2>
+      </div>
+      <div class="row-body prose">
+        <p>When a station on an automated manufacturing line stops, the cause is somewhere in its PLC logic: one condition out of dozens that hasn't come true. Plant-floor support staff, meaning maintenance technicians and newer controls engineers, keep the line running but often can't read that logic. So they call the engineer who wrote it, and the line waits.</p>
+        <p class="pov">Plant-floor support staff who don’t have as much PLC experience need to find the one condition holding a stuck step, because the hard part isn't noticing the station stopped, it's tracing that condition through logic they can't read quickly.</p>
+        <blockquote class="quote">
+          <p>Maintenance has no access to the PLC programs, so troubleshooting is like working blind.</p>
+          <footer>A maintenance technician</footer>
+        </blockquote>
+
+        <h3>What two months of help requests showed</h3>
+        <p>I reviewed two months of help requests from one newer engineer on the line.</p>
+        <ul class="ticks">
+          <li>About 45 requests, and about half were "the station isn't advancing."</li>
+          <li>I asked some version of the same question more than 14 times:</li>
+        </ul>
+        <blockquote class="quote">
+          <p>What step is it on, and what is it waiting for?</p>
+          <footer>Me, over and over</footer>
+        </blockquote>
+        <ul class="ticks">
+          <li>The same few root causes kept coming back: a manual override left on, a reject code that skips a step, a signal owned by another system.</li>
+          <li>The loop I run every time, <strong>Locate → Read → Trace → Own → Fix → Report</strong>, is what the app's yes/no checklist walks you through.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" class="row" aria-labelledby="h-how">
+      <div class="row-label">
+        <span class="magnet magnet-green" aria-hidden="true"></span>
+        <h2 id="h-how">How it works</h2>
+      </div>
+      <div class="row-body">
+        <ol class="steps">
+          <li><strong>See the line.</strong> The line appears as a floor map, or as a station list on a phone. Each station's status is spelled out in text, not only in color.</li>
+          <li><strong>Catch the fault.</strong> The app notices when a station faults and captures the Evidence, meaning the signal values at that moment.</li>
+          <li><strong>Open the station.</strong> Its sequence shows the current step, with each condition marked met or not met.</li>
+          <li><strong>Follow the checklist.</strong> The Analysis compares the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. Every check cites the PLC block and network it came from.</li>
+        </ol>
+        <p class="rule-note">The app only says what to check. It never changes the PLC.</p>
+        <figure class="cell">
           <img src="images/station-4.png" width="1280" height="800" loading="lazy" decoding="async"
                alt="The Station 4 page for the fault 'STN 4 pallet lift raised'. Step 1, Faulted signal, shows the sensor input with Expect ON, Was at fault OFF, Now (scenario) OFF, and the note 'Still wrong now.' Beside it, an Evidence table lists signals with their values at fault time and now.">
           <figcaption>Station 4: the faulted signal compared to what it should be, next to the Evidence captured at the moment of the fault.</figcaption>
@@ -88,56 +113,80 @@
       </div>
     </section>
 
-    <section id="process" class="wrap">
-      <h2>How it got here</h2>
-      <p>Before building, I talked to my manager, a controls engineer and a maintenance technician. They confirmed the problem: downtime waits on the one person who can read the logic.</p>
-
-      <h3>From sketch to screen</h3>
-      <div class="shots">
-        <figure>
-          <img src="images/slide7-paper-sketch.png" width="982" height="1040" loading="lazy" decoding="async"
-               alt="Two hand-drawn wireframes. The top one is a Line overview: three boxes for Cell 1 Running, Cell 2 Faulted and Cell 3 Stopped, a loop of station squares with stations 5, 6 and 7 outlined in green, blue and red, a Faults list reading 'Station 7: Claude Analysis', and a Claude Chat panel on the right. The bottom one is a Station 7 page with a list of sequence steps, step 3 opened to show one interlock ticked and one crossed, columns of inputs and outputs marked with ticks and crosses, a 'See logic' button, and the Claude panel.">
-          <figcaption>The first paper sketch: a Line overview, and a station page with its sequence steps and interlocks. The basic layout survived to the final version.</figcaption>
-        </figure>
-        <figure>
-          <img src="images/slide8-1-first-version.png" width="1440" height="820" loading="lazy" decoding="async"
-               alt="The first working version of the dashboard in a dark theme. Station tiles are solid green, with station 8 solid red as faulted and station 7 outlined in blue. A fault card below the map lists three numbered checks, and an Ask Claude panel on the right answers 'why is station 7 not releasing?'. Line, station and tag names are blurred.">
-          <figcaption>The first working version: a dark slate theme with every tile in full color. (Plant names blurred.)</figcaption>
-        </figure>
-        <figure>
-          <img src="images/slide8-2-isa101-grey.png" width="1440" height="820" loading="lazy" decoding="async"
-               alt="The same dashboard restyled in a muted grey theme. Tiles are pale grey, and only the faulted station 8 has a red outline. Numbered priority icons, a red square 1, an orange triangle 2 and a yellow diamond 3, mark three active faults listed below the map. Line, station and tag names are blurred.">
-          <figcaption>A direction based on ISA-101, the industrial HMI standard: grey everywhere, with color only for abnormal states, plus fault priorities. (Plant names blurred.)</figcaption>
-        </figure>
-        <figure>
-          <img src="images/slide8-3-current-design.png" width="1440" height="900" loading="lazy" decoding="async"
-               alt="The current design in a light theme. Cards at the top read Cell 1 Faulted, Cell 2 Running and Cell 5 Stopped in words. On the map, station 8 is outlined in red with its fault age, and a legend names every tile style. The Ask Claude panel shows a conversation with cited sources. Line, station, tag and user names are blurred.">
-          <figcaption>The current design: a light theme that keeps the ISA-101 idea, where red and green only ever mean faulted and running, and every status is also written out. Priorities were dropped, so every fault ranks the same. (Plant names blurred.)</figcaption>
-        </figure>
+    <section id="process" class="row" aria-labelledby="h-process">
+      <div class="row-label">
+        <span class="magnet magnet-green" aria-hidden="true"></span>
+        <h2 id="h-process">How it got here</h2>
       </div>
+      <div class="row-body">
+        <p class="prose">Before building, I talked to my manager, a controls engineer and a maintenance technician. They confirmed the problem: downtime waits on the one person who can read the logic.</p>
 
-      <h3>Testing it at the line</h3>
-      <p>When the controls engineer used the first version during real troubleshooting, the Analysis was a dense block of text. It was hard to follow while standing at the line.</p>
-      <p>So I rebuilt it as a yes/no decision tree. It starts by comparing the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. The goal is to teach the right troubleshooting order, not just hand over an answer.</p>
-      <p>The same session led to smaller fixes: a clearer fault count, "Claude is analyzing…" instead of "unavailable", and an "Ask about this fault" button.</p>
+        <h3>From sketch to screen</h3>
+        <ol class="versions">
+          <li>
+            <figure class="cell">
+              <img src="images/slide7-paper-sketch.png" width="982" height="1040" loading="lazy" decoding="async"
+                   alt="Two hand-drawn wireframes. The top one is a Line overview: three boxes for Cell 1 Running, Cell 2 Faulted and Cell 3 Stopped, a loop of station squares with stations 5, 6 and 7 outlined in green, blue and red, a Faults list reading 'Station 7: Claude Analysis', and a Claude Chat panel on the right. The bottom one is a Station 7 page with a list of sequence steps, step 3 opened to show one interlock ticked and one crossed, columns of inputs and outputs marked with ticks and crosses, a 'See logic' button, and the Claude panel.">
+              <figcaption><strong>Paper sketch.</strong> A Line overview, and a station page with its sequence steps and interlocks. The basic layout survived to the final version.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="cell">
+              <img src="images/slide8-1-first-version.png" width="1440" height="820" loading="lazy" decoding="async"
+                   alt="The first working version of the dashboard in a dark theme. Station tiles are solid green, with station 8 solid red as faulted and station 7 outlined in blue. A fault card below the map lists three numbered checks, and an Ask Claude panel on the right answers 'why is station 7 not releasing?'. Line, station and tag names are blurred.">
+              <figcaption><strong>First working version.</strong> A dark slate theme with every tile in full color. Plant names blurred.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="cell">
+              <img src="images/slide8-2-isa101-grey.png" width="1440" height="820" loading="lazy" decoding="async"
+                   alt="The same dashboard restyled in a muted grey theme. Tiles are pale grey, and only the faulted station 8 has a red outline. Numbered priority icons, a red square 1, an orange triangle 2 and a yellow diamond 3, mark three active faults listed below the map. Line, station and tag names are blurred.">
+              <figcaption><strong>ISA-101 grey.</strong> Based on the industrial HMI standard: grey everywhere, color only for abnormal states, plus fault priorities. Plant names blurred.</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="cell current">
+              <span class="magnet magnet-green pin" aria-hidden="true"></span>
+              <img src="images/slide8-3-current-design.png" width="1440" height="900" loading="lazy" decoding="async"
+                   alt="The current design in a light theme. Cards at the top read Cell 1 Faulted, Cell 2 Running and Cell 5 Stopped in words. On the map, station 8 is outlined in red with its fault age, and a legend names every tile style. The Ask Claude panel shows a conversation with cited sources. Line, station, tag and user names are blurred.">
+              <figcaption><strong>Current design.</strong> A light theme that keeps the ISA-101 idea: red and green only ever mean faulted and running, and every status is also written out. Priorities were dropped, so every fault ranks the same. Plant names blurred.</figcaption>
+            </figure>
+          </li>
+        </ol>
+
+        <h3>Testing it at the line</h3>
+        <div class="prose">
+          <p>When the controls engineer used the first version during real troubleshooting, the Analysis was a dense block of text. It was hard to follow while standing at the line.</p>
+          <p>So I rebuilt it as a yes/no decision tree. It starts by comparing the faulted signal to what it should be, asks one check at a time ("Expect ON. Was it?"), and ends with what to do and who to call. The goal is to teach the right troubleshooting order, not just hand over an answer.</p>
+          <p>The same session led to smaller fixes: a clearer fault count, "Claude is analyzing…" instead of "unavailable", and an "Ask about this fault" button.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="built" class="wrap">
-      <h2>How it's built</h2>
-      <ol class="steps">
-        <li><strong>Extractor</strong> (C#, Siemens TIA Openness) exports a copy of the TIA Portal project to a JSON snapshot. It never goes online.</li>
-        <li><strong>Build step</strong> (Python) turns the snapshot into a knowledge graph of blocks, steps and signals, plus static-analysis findings and a tag map.</li>
-        <li><strong>Backend</strong> (FastAPI) reads signals read-only over OPC UA, detects faults, freezes the Evidence and queues an Analysis.</li>
-        <li><strong>Analysis</strong> uses Claude (Agent SDK) with MCP tools over the graph. Any citation that isn't in the graph is dropped, and if none are left it says "can't determine".</li>
-        <li><strong>Dashboard</strong> is plain HTML, CSS and JS with no framework, hosted on Railway for the public demo.</li>
-      </ol>
-      <p>Built with Claude Code, one slice per PR, with CI tests on every PR.</p>
+    <section id="built" class="row" aria-labelledby="h-built">
+      <div class="row-label">
+        <span class="magnet magnet-green" aria-hidden="true"></span>
+        <h2 id="h-built">How it's built</h2>
+      </div>
+      <div class="row-body">
+        <ol class="flow">
+          <li><strong>Extractor</strong> (C#, Siemens TIA Openness) exports a copy of the TIA Portal project to a JSON snapshot. It never goes online.</li>
+          <li><strong>Build step</strong> (Python) turns the snapshot into a knowledge graph of blocks, steps and signals, plus static-analysis findings and a tag map.</li>
+          <li><strong>Backend</strong> (FastAPI) reads signals read-only over OPC UA, detects faults, freezes the Evidence and queues an Analysis.</li>
+          <li><strong>Analysis</strong> uses Claude (Agent SDK) with MCP tools over the graph. Any citation that isn't in the graph is dropped, and if none are left it says "can't determine".</li>
+          <li><strong>Dashboard</strong> is plain HTML, CSS and JS with no framework, hosted on Railway for the public demo.</li>
+        </ol>
+        <p class="rule-note">Built with Claude Code, one slice per PR, with CI tests on every PR.</p>
+      </div>
     </section>
 
-    <section id="about" class="wrap">
-      <h2>About me</h2>
-      <div class="about">
-        <img src="images/headshot.jpg" width="400" height="400" loading="lazy" decoding="async"
+    <section id="about" class="row" aria-labelledby="h-about">
+      <div class="row-label">
+        <span class="magnet magnet-green" aria-hidden="true"></span>
+        <h2 id="h-about">About me</h2>
+      </div>
+      <div class="row-body about">
+        <img class="headshot" src="images/headshot.jpg" width="400" height="400" loading="lazy" decoding="async"
              alt="Christian Wu smiling, in a light blue button-up shirt, in front of a glass building.">
         <div>
           <h3>Christian Wu</h3>
@@ -153,8 +202,11 @@
 
   </main>
 
-  <footer class="wrap">
-    <p>PLC Fault Tutor, ENG 190BO.</p>
+  <footer class="strip strip-foot">
+    <div class="strip-in">
+      <p>PLC Fault Tutor · ENG 190BO · Christian Wu</p>
+      <p>Type: Big Shoulders Display and Atkinson Hyperlegible Next, under the <a href="fonts/OFL-BigShouldersDisplay.txt">SIL Open Font License</a>.</p>
+    </div>
   </footer>
 </body>
 </html>
